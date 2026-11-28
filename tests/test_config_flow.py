@@ -45,7 +45,10 @@ async def test_map_location_flow(hass: HomeAssistant, aioclient_mock) -> None:
         result["flow_id"], {CONF_NAME: "Home", CONF_LOCATION: FREIBURG}
     )
     assert result["step_id"] == "sources"
-    assert "DWD region" in result["description_placeholders"]["coverage"]
+    placeholders = result["description_placeholders"]
+    assert placeholders["dwd_region"].startswith("Baden-Württemberg")
+    assert placeholders["cams"] == "✓"
+    assert placeholders["zip"] == "—"
 
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"],

@@ -71,18 +71,17 @@ def _location(data: dict[str, Any]) -> Location:
     )
 
 
-def _coverage_summary(location: Location) -> str:
-    parts = [f"Country: {location.country_code or '?'}"]
-    parts.append(
-        "CAMS Europe: "
-        + ("yes" if in_cams_europe(location.latitude, location.longitude) else "no")
-    )
+def _coverage_placeholders(location: Location) -> dict[str, str]:
+    """Language-neutral values; the labels live in the translations."""
+    region = "—"
     if SOURCES["dwd"].covers(location):
-        region = nearest_dwd_region(location.latitude, location.longitude)
-        parts.append(f"DWD region: {DWD_REGIONS[region]}")
-    if location.country_code == "US":
-        parts.append(f"ZIP: {location.postcode or '?'}")
-    return " · ".join(parts)
+        region = DWD_REGIONS[nearest_dwd_region(location.latitude, location.longitude)]
+    return {
+        "country": location.country_code or "?",
+        "cams": "✓" if in_cams_europe(location.latitude, location.longitude) else "✗",
+        "dwd_region": region,
+        "zip": (location.postcode or "?") if location.country_code == "US" else "—",
+    }
 
 
 def _sources_schema(location: Location, current: dict[str, Any]) -> vol.Schema:
@@ -347,7 +346,7 @@ class PollinatorConfigFlow(ConfigFlow, domain=DOMAIN):
             step_id="sources",
             data_schema=_sources_schema(location, user_input or {}),
             errors=errors,
-            description_placeholders={"coverage": _coverage_summary(location)},
+            description_placeholders=_coverage_placeholders(location),
         )
 
     async def async_step_allergens(
@@ -395,7 +394,7 @@ class PollinatorOptionsFlow(OptionsFlowWithReload):
             step_id="init",
             data_schema=_sources_schema(location, current),
             errors=errors,
-            description_placeholders={"coverage": _coverage_summary(location)},
+            description_placeholders=_coverage_placeholders(location),
         )
 
     async def async_step_allergens(

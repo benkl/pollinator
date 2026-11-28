@@ -3,13 +3,14 @@
     "step": {
       "user": {
         "title": "Standort",
-        "description": "Wähle den Standort auf der Karte oder suche nach einem Ort bzw. einer Postleitzahl.",
+        "description": "Wähle den Standort auf der Karte oder suche nach einem Ort oder einer Postleitzahl.",
         "data": {
           "name": "Name",
           "location": "Standort",
           "search": "Ort suchen (optional)"
         },
         "data_description": {
+          "name": "Wird als Gerätename und Präfix der Entitäts-IDs verwendet.",
           "search": "Wenn ausgefüllt, ersetzt das Suchergebnis die Kartenposition."
         }
       },
@@ -21,7 +22,7 @@
       },
       "sources": {
         "title": "Datenquellen",
-        "description": "Für diesen Ort erkannt: {coverage}\n\nJede zusätzliche Quelle macht die kombinierte Schätzung robuster. Ein Saisonmodell und Wetterdaten von Open-Meteo werden immer genutzt.",
+        "description": "**Für diesen Standort erkannt:** Land {country} · CAMS Europa {cams} · DWD-Region {dwd_region} · US-PLZ {zip}\n\nJede zusätzliche Quelle macht die kombinierte Schätzung robuster. Ein Saisonmodell und Wetterdaten von Open-Meteo werden immer genutzt.",
         "data": {
           "free_sources": "Kostenlose Quellen",
           "dwd_region": "DWD-Vorhersageregion",
@@ -31,21 +32,23 @@
           "ambee_api_key": "Ambee-API-Schlüssel"
         },
         "data_description": {
-          "free_sources": "Open-Meteo deckt Europa ab (CAMS-Modell), der DWD Deutschland, pollen.com die USA.",
-          "dwd_region": "Aus den Koordinaten vorausgewählt; ändern, falls dein Ort an einer Regionsgrenze liegt.",
+          "free_sources": "Open-Meteo deckt Europa ab (CAMS-Modell), der DWD Deutschland und pollen.com die USA.",
+          "dwd_region": "Anhand deiner Koordinaten vorausgewählt. Ändere sie, falls dein Ort an einer Regionsgrenze liegt.",
+          "zip": "Fünfstellige US-Postleitzahl für die pollen.com-Vorhersage.",
           "google_api_key": "Optional. Beste weltweite Abdeckung (≈65 Länder), 5-Tage-Vorhersage mit Pflanzendetails.",
-          "tomorrow_io_api_key": "Optional. Baum-, Gräser- und Kräuterindex.",
-          "ambee_api_key": "Optional. Nahezu Echtzeit-Messwerte pro Pflanzenart."
+          "tomorrow_io_api_key": "Optional. Indizes für Bäume, Gräser und Kräuter.",
+          "ambee_api_key": "Optional. Nahezu Echtzeit-Messwerte pro Pflanze."
         }
       },
       "allergens": {
         "title": "Deine Allergien",
-        "description": "Der persönliche Allergierisiko-Sensor und der Alarm beruhen auf diesen Pflanzen. Leer lassen, um den Gesamt-Pollenindex zu verwenden.",
+        "description": "Der persönliche Allergierisiko-Sensor und die Pollenwarnung beruhen auf diesen Pflanzen. Leer lassen, um den Gesamt-Pollenindex zu verwenden.",
         "data": {
           "allergens": "Allergene",
-          "alert_threshold": "Alarmschwelle"
+          "alert_threshold": "Warnschwelle"
         },
         "data_description": {
+          "allergens": "Pflanzen, auf die du reagierst.",
           "alert_threshold": "0 keine · 1 sehr gering · 2 gering · 3 mittel · 4 hoch · 5 sehr hoch"
         }
       }
@@ -53,7 +56,7 @@
     "error": {
       "cannot_connect": "Verbindung fehlgeschlagen",
       "invalid_auth": "Der API-Schlüssel wurde abgelehnt",
-      "not_covered": "Dieser Anbieter hat keine Daten für diesen Ort",
+      "not_covered": "Dieser Anbieter hat keine Daten für diesen Standort",
       "place_not_found": "Kein Ort mit diesem Namen gefunden"
     },
     "abort": {
@@ -64,7 +67,7 @@
     "step": {
       "init": {
         "title": "Datenquellen",
-        "description": "Für diesen Ort erkannt: {coverage}\n\nJede zusätzliche Quelle macht die kombinierte Schätzung robuster. Ein Saisonmodell und Wetterdaten von Open-Meteo werden immer genutzt.",
+        "description": "**Für diesen Standort erkannt:** Land {country} · CAMS Europa {cams} · DWD-Region {dwd_region} · US-PLZ {zip}\n\nJede zusätzliche Quelle macht die kombinierte Schätzung robuster. Ein Saisonmodell und Wetterdaten von Open-Meteo werden immer genutzt.",
         "data": {
           "free_sources": "Kostenlose Quellen",
           "dwd_region": "DWD-Vorhersageregion",
@@ -74,21 +77,23 @@
           "ambee_api_key": "Ambee-API-Schlüssel"
         },
         "data_description": {
-          "free_sources": "Open-Meteo deckt Europa ab (CAMS-Modell), der DWD Deutschland, pollen.com die USA.",
-          "dwd_region": "Aus den Koordinaten vorausgewählt; ändern, falls dein Ort an einer Regionsgrenze liegt.",
+          "free_sources": "Open-Meteo deckt Europa ab (CAMS-Modell), der DWD Deutschland und pollen.com die USA.",
+          "dwd_region": "Anhand deiner Koordinaten vorausgewählt. Ändere sie, falls dein Ort an einer Regionsgrenze liegt.",
+          "zip": "Fünfstellige US-Postleitzahl für die pollen.com-Vorhersage.",
           "google_api_key": "Optional. Beste weltweite Abdeckung (≈65 Länder), 5-Tage-Vorhersage mit Pflanzendetails.",
-          "tomorrow_io_api_key": "Optional. Baum-, Gräser- und Kräuterindex.",
-          "ambee_api_key": "Optional. Nahezu Echtzeit-Messwerte pro Pflanzenart."
+          "tomorrow_io_api_key": "Optional. Indizes für Bäume, Gräser und Kräuter.",
+          "ambee_api_key": "Optional. Nahezu Echtzeit-Messwerte pro Pflanze."
         }
       },
       "allergens": {
         "title": "Deine Allergien",
-        "description": "Der persönliche Allergierisiko-Sensor und der Alarm beruhen auf diesen Pflanzen. Leer lassen, um den Gesamt-Pollenindex zu verwenden.",
+        "description": "Der persönliche Allergierisiko-Sensor und die Pollenwarnung beruhen auf diesen Pflanzen. Leer lassen, um den Gesamt-Pollenindex zu verwenden.",
         "data": {
           "allergens": "Allergene",
-          "alert_threshold": "Alarmschwelle"
+          "alert_threshold": "Warnschwelle"
         },
         "data_description": {
+          "allergens": "Pflanzen, auf die du reagierst.",
           "alert_threshold": "0 keine · 1 sehr gering · 2 gering · 3 mittel · 4 hoch · 5 sehr hoch"
         }
       }
@@ -96,7 +101,7 @@
     "error": {
       "cannot_connect": "Verbindung fehlgeschlagen",
       "invalid_auth": "Der API-Schlüssel wurde abgelehnt",
-      "not_covered": "Dieser Anbieter hat keine Daten für diesen Ort",
+      "not_covered": "Dieser Anbieter hat keine Daten für diesen Standort",
       "place_not_found": "Kein Ort mit diesem Namen gefunden"
     }
   },
@@ -134,7 +139,72 @@
   "entity": {
     "sensor": {
       "pollen_index": {
-        "name": "Pollenindex"
+        "name": "Pollenindex",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          },
+          "dominant_allergen": {
+            "name": "Hauptallergen",
+            "state": {
+              "alder": "Erle",
+              "ash": "Esche",
+              "birch": "Birke",
+              "cypress": "Zypresse / Wacholder / Zeder",
+              "elm": "Ulme",
+              "hazel": "Hasel",
+              "maple": "Ahorn",
+              "oak": "Eiche",
+              "olive": "Olive",
+              "pine": "Kiefer",
+              "plane": "Platane",
+              "poplar": "Pappel",
+              "grass": "Gräser",
+              "rye": "Roggen",
+              "chenopod": "Gänsefuß / Amarant",
+              "mugwort": "Beifuß",
+              "nettle": "Brennnessel / Glaskraut",
+              "ragweed": "Ambrosia"
+            }
+          },
+          "dominant_category": {
+            "name": "Hauptkategorie",
+            "state": {
+              "tree": "Bäume",
+              "grass": "Gräser",
+              "weed": "Kräuter"
+            }
+          },
+          "in_season": {
+            "name": "In Saison"
+          },
+          "weather_effect": {
+            "name": "Wettereinfluss"
+          },
+          "weather_reasons": {
+            "name": "Wetterfaktoren"
+          },
+          "sources_used": {
+            "name": "Genutzte Quellen"
+          },
+          "forecast": {
+            "name": "Vorhersage"
+          }
+        }
       },
       "pollen_level": {
         "name": "Pollenbelastung",
@@ -148,13 +218,105 @@
         }
       },
       "pollen_index_now": {
-        "name": "Pollenindex aktuell"
+        "name": "Pollenindex aktuell",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          },
+          "weather_reasons": {
+            "name": "Wetterfaktoren"
+          }
+        }
       },
       "pollen_index_tomorrow": {
-        "name": "Pollenindex morgen"
+        "name": "Pollenindex morgen",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          }
+        }
       },
       "allergy_risk": {
-        "name": "Allergierisiko"
+        "name": "Allergierisiko",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          },
+          "driver": {
+            "name": "Hauptauslöser",
+            "state": {
+              "alder": "Erle",
+              "ash": "Esche",
+              "birch": "Birke",
+              "cypress": "Zypresse / Wacholder / Zeder",
+              "elm": "Ulme",
+              "hazel": "Hasel",
+              "maple": "Ahorn",
+              "oak": "Eiche",
+              "olive": "Olive",
+              "pine": "Kiefer",
+              "plane": "Platane",
+              "poplar": "Pappel",
+              "grass": "Gräser",
+              "rye": "Roggen",
+              "chenopod": "Gänsefuß / Amarant",
+              "mugwort": "Beifuß",
+              "nettle": "Brennnessel / Glaskraut",
+              "ragweed": "Ambrosia",
+              "tree_category": "Bäume (Kategorie)",
+              "grass_category": "Gräser (Kategorie)",
+              "weed_category": "Kräuter (Kategorie)"
+            }
+          },
+          "now": {
+            "name": "Aktuell"
+          },
+          "forecast": {
+            "name": "Vorhersage"
+          }
+        }
       },
       "dominant_allergen": {
         "name": "Hauptallergen",
@@ -184,75 +346,642 @@
         "name": "Vorhersagesicherheit"
       },
       "active_sources": {
-        "name": "Aktive Quellen"
+        "name": "Aktive Quellen",
+        "state_attributes": {
+          "sources": {
+            "name": "Quellen"
+          }
+        }
       },
       "category_tree": {
-        "name": "Baumpollen"
+        "name": "Baumpollen",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          },
+          "in_season": {
+            "name": "In Saison"
+          },
+          "forecast": {
+            "name": "Vorhersage"
+          }
+        }
       },
       "category_grass": {
-        "name": "Gräserpollen"
+        "name": "Gräserpollen",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          },
+          "in_season": {
+            "name": "In Saison"
+          },
+          "forecast": {
+            "name": "Vorhersage"
+          }
+        }
       },
       "category_weed": {
-        "name": "Kräuterpollen"
+        "name": "Kräuterpollen",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          },
+          "in_season": {
+            "name": "In Saison"
+          },
+          "forecast": {
+            "name": "Vorhersage"
+          }
+        }
       },
       "allergen_alder": {
-        "name": "Erle-Pollen"
+        "name": "Erlenpollen",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          },
+          "now": {
+            "name": "Aktuell"
+          },
+          "forecast": {
+            "name": "Vorhersage"
+          }
+        }
       },
       "allergen_ash": {
-        "name": "Esche-Pollen"
+        "name": "Eschenpollen",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          },
+          "now": {
+            "name": "Aktuell"
+          },
+          "forecast": {
+            "name": "Vorhersage"
+          }
+        }
       },
       "allergen_birch": {
-        "name": "Birke-Pollen"
+        "name": "Birkenpollen",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          },
+          "now": {
+            "name": "Aktuell"
+          },
+          "forecast": {
+            "name": "Vorhersage"
+          }
+        }
       },
       "allergen_cypress": {
-        "name": "Zypressen-Pollen"
+        "name": "Zypressenpollen",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          },
+          "now": {
+            "name": "Aktuell"
+          },
+          "forecast": {
+            "name": "Vorhersage"
+          }
+        }
       },
       "allergen_elm": {
-        "name": "Ulme-Pollen"
+        "name": "Ulmenpollen",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          },
+          "now": {
+            "name": "Aktuell"
+          },
+          "forecast": {
+            "name": "Vorhersage"
+          }
+        }
       },
       "allergen_hazel": {
-        "name": "Hasel-Pollen"
+        "name": "Haselpollen",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          },
+          "now": {
+            "name": "Aktuell"
+          },
+          "forecast": {
+            "name": "Vorhersage"
+          }
+        }
       },
       "allergen_maple": {
-        "name": "Ahorn-Pollen"
+        "name": "Ahornpollen",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          },
+          "now": {
+            "name": "Aktuell"
+          },
+          "forecast": {
+            "name": "Vorhersage"
+          }
+        }
       },
       "allergen_oak": {
-        "name": "Eiche-Pollen"
+        "name": "Eichenpollen",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          },
+          "now": {
+            "name": "Aktuell"
+          },
+          "forecast": {
+            "name": "Vorhersage"
+          }
+        }
       },
       "allergen_olive": {
-        "name": "Olive-Pollen"
+        "name": "Olivenpollen",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          },
+          "now": {
+            "name": "Aktuell"
+          },
+          "forecast": {
+            "name": "Vorhersage"
+          }
+        }
       },
       "allergen_pine": {
-        "name": "Kiefer-Pollen"
+        "name": "Kiefernpollen",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          },
+          "now": {
+            "name": "Aktuell"
+          },
+          "forecast": {
+            "name": "Vorhersage"
+          }
+        }
       },
       "allergen_plane": {
-        "name": "Platanen-Pollen"
+        "name": "Platanenpollen",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          },
+          "now": {
+            "name": "Aktuell"
+          },
+          "forecast": {
+            "name": "Vorhersage"
+          }
+        }
       },
       "allergen_poplar": {
-        "name": "Pappel-Pollen"
+        "name": "Pappelpollen",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          },
+          "now": {
+            "name": "Aktuell"
+          },
+          "forecast": {
+            "name": "Vorhersage"
+          }
+        }
       },
       "allergen_grass": {
-        "name": "Süßgräser-Pollen"
+        "name": "Wildgräserpollen",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          },
+          "now": {
+            "name": "Aktuell"
+          },
+          "forecast": {
+            "name": "Vorhersage"
+          }
+        }
       },
       "allergen_rye": {
-        "name": "Roggen-Pollen"
+        "name": "Roggenpollen",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          },
+          "now": {
+            "name": "Aktuell"
+          },
+          "forecast": {
+            "name": "Vorhersage"
+          }
+        }
       },
       "allergen_chenopod": {
-        "name": "Gänsefuß-Pollen"
+        "name": "Gänsefußpollen",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          },
+          "now": {
+            "name": "Aktuell"
+          },
+          "forecast": {
+            "name": "Vorhersage"
+          }
+        }
       },
       "allergen_mugwort": {
-        "name": "Beifuß-Pollen"
+        "name": "Beifußpollen",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          },
+          "now": {
+            "name": "Aktuell"
+          },
+          "forecast": {
+            "name": "Vorhersage"
+          }
+        }
       },
       "allergen_nettle": {
-        "name": "Brennnessel-Pollen"
+        "name": "Brennnesselpollen",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          },
+          "now": {
+            "name": "Aktuell"
+          },
+          "forecast": {
+            "name": "Vorhersage"
+          }
+        }
       },
       "allergen_ragweed": {
-        "name": "Ambrosia-Pollen"
+        "name": "Ambrosiapollen",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "none": "Keine",
+              "very_low": "Sehr gering",
+              "low": "Gering",
+              "moderate": "Mittel",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "confidence": {
+            "name": "Sicherheit"
+          },
+          "sources": {
+            "name": "Quellen"
+          },
+          "now": {
+            "name": "Aktuell"
+          },
+          "forecast": {
+            "name": "Vorhersage"
+          }
+        }
       }
     },
     "binary_sensor": {
       "pollen_alert": {
-        "name": "Pollenalarm"
+        "name": "Pollenwarnung",
+        "state_attributes": {
+          "threshold": {
+            "name": "Schwelle"
+          },
+          "now": {
+            "name": "Aktuell"
+          },
+          "tomorrow": {
+            "name": "Morgen"
+          },
+          "driver": {
+            "name": "Hauptauslöser",
+            "state": {
+              "alder": "Erle",
+              "ash": "Esche",
+              "birch": "Birke",
+              "cypress": "Zypresse / Wacholder / Zeder",
+              "elm": "Ulme",
+              "hazel": "Hasel",
+              "maple": "Ahorn",
+              "oak": "Eiche",
+              "olive": "Olive",
+              "pine": "Kiefer",
+              "plane": "Platane",
+              "poplar": "Pappel",
+              "grass": "Gräser",
+              "rye": "Roggen",
+              "chenopod": "Gänsefuß / Amarant",
+              "mugwort": "Beifuß",
+              "nettle": "Brennnessel / Glaskraut",
+              "ragweed": "Ambrosia",
+              "tree_category": "Bäume (Kategorie)",
+              "grass_category": "Gräser (Kategorie)",
+              "weed_category": "Kräuter (Kategorie)"
+            }
+          }
+        }
       }
     }
   }

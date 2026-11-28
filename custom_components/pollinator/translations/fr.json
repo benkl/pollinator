@@ -1,0 +1,988 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lieu",
+        "description": "Choisissez le lieu à surveiller sur la carte, ou recherchez une ville ou un code postal.",
+        "data": {
+          "name": "Nom",
+          "location": "Lieu",
+          "search": "Rechercher un lieu (facultatif)"
+        },
+        "data_description": {
+          "name": "Utilisé comme nom de l'appareil et préfixe des identifiants d'entités.",
+          "search": "Si renseigné, le résultat de la recherche remplace la position sur la carte."
+        }
+      },
+      "place": {
+        "title": "Choisir un lieu",
+        "data": {
+          "place": "Lieu"
+        }
+      },
+      "sources": {
+        "title": "Sources de données",
+        "description": "**Détecté pour ce lieu :** pays {country} · CAMS Europe {cams} · région DWD {dwd_region} · code postal US {zip}\n\nChaque source ajoutée rend l'estimation combinée plus robuste. Un modèle saisonnier et la météo d'Open-Meteo sont toujours utilisés.",
+        "data": {
+          "free_sources": "Sources gratuites",
+          "dwd_region": "Région de prévision DWD",
+          "zip": "Code postal américain (pollen.com)",
+          "google_api_key": "Clé API Google Pollen",
+          "tomorrow_io_api_key": "Clé API Tomorrow.io",
+          "ambee_api_key": "Clé API Ambee"
+        },
+        "data_description": {
+          "free_sources": "Open-Meteo couvre l'Europe (modèle CAMS), le DWD l'Allemagne et pollen.com les États-Unis.",
+          "dwd_region": "Présélectionnée d'après vos coordonnées ; modifiez-la si votre commune se trouve en limite de région.",
+          "zip": "Code postal à 5 chiffres utilisé pour la prévision pollen.com.",
+          "google_api_key": "Facultatif. Meilleure couverture mondiale (≈65 pays), prévision sur 5 jours par plante.",
+          "tomorrow_io_api_key": "Facultatif. Indices arbres, graminées et herbacées.",
+          "ambee_api_key": "Facultatif. Comptages quasi en temps réel par plante."
+        }
+      },
+      "allergens": {
+        "title": "Vos allergies",
+        "description": "Votre capteur de risque allergique et l'alerte se basent sur ces plantes. Laissez vide pour utiliser l'indice pollinique global.",
+        "data": {
+          "allergens": "Allergènes",
+          "alert_threshold": "Seuil d'alerte"
+        },
+        "data_description": {
+          "allergens": "Plantes auxquelles vous réagissez.",
+          "alert_threshold": "0 nul · 1 très faible · 2 faible · 3 modéré · 4 élevé · 5 très élevé"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Échec de la connexion",
+      "invalid_auth": "La clé API a été refusée",
+      "not_covered": "Ce fournisseur n'a pas de données pour ce lieu",
+      "place_not_found": "Aucun lieu trouvé avec ce nom"
+    },
+    "abort": {
+      "already_configured": "Ce lieu est déjà configuré"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Sources de données",
+        "description": "**Détecté pour ce lieu :** pays {country} · CAMS Europe {cams} · région DWD {dwd_region} · code postal US {zip}\n\nChaque source ajoutée rend l'estimation combinée plus robuste. Un modèle saisonnier et la météo d'Open-Meteo sont toujours utilisés.",
+        "data": {
+          "free_sources": "Sources gratuites",
+          "dwd_region": "Région de prévision DWD",
+          "zip": "Code postal américain (pollen.com)",
+          "google_api_key": "Clé API Google Pollen",
+          "tomorrow_io_api_key": "Clé API Tomorrow.io",
+          "ambee_api_key": "Clé API Ambee"
+        },
+        "data_description": {
+          "free_sources": "Open-Meteo couvre l'Europe (modèle CAMS), le DWD l'Allemagne et pollen.com les États-Unis.",
+          "dwd_region": "Présélectionnée d'après vos coordonnées ; modifiez-la si votre commune se trouve en limite de région.",
+          "zip": "Code postal à 5 chiffres utilisé pour la prévision pollen.com.",
+          "google_api_key": "Facultatif. Meilleure couverture mondiale (≈65 pays), prévision sur 5 jours par plante.",
+          "tomorrow_io_api_key": "Facultatif. Indices arbres, graminées et herbacées.",
+          "ambee_api_key": "Facultatif. Comptages quasi en temps réel par plante."
+        }
+      },
+      "allergens": {
+        "title": "Vos allergies",
+        "description": "Votre capteur de risque allergique et l'alerte se basent sur ces plantes. Laissez vide pour utiliser l'indice pollinique global.",
+        "data": {
+          "allergens": "Allergènes",
+          "alert_threshold": "Seuil d'alerte"
+        },
+        "data_description": {
+          "allergens": "Plantes auxquelles vous réagissez.",
+          "alert_threshold": "0 nul · 1 très faible · 2 faible · 3 modéré · 4 élevé · 5 très élevé"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Échec de la connexion",
+      "invalid_auth": "La clé API a été refusée",
+      "not_covered": "Ce fournisseur n'a pas de données pour ce lieu",
+      "place_not_found": "Aucun lieu trouvé avec ce nom"
+    }
+  },
+  "selector": {
+    "allergen": {
+      "options": {
+        "alder": "Aulne",
+        "ash": "Frêne",
+        "birch": "Bouleau",
+        "cypress": "Cyprès / genévrier / cèdre",
+        "elm": "Orme",
+        "hazel": "Noisetier",
+        "maple": "Érable",
+        "oak": "Chêne",
+        "olive": "Olivier",
+        "pine": "Pin",
+        "plane": "Platane",
+        "poplar": "Peuplier",
+        "grass": "Graminées",
+        "rye": "Seigle",
+        "chenopod": "Chénopode / amarante",
+        "mugwort": "Armoise",
+        "nettle": "Ortie / pariétaire",
+        "ragweed": "Ambroisie"
+      }
+    },
+    "free_source": {
+      "options": {
+        "open_meteo": "Open-Meteo / CAMS (Europe)",
+        "dwd": "Deutscher Wetterdienst (Allemagne)",
+        "pollen_com": "Pollen.com / IQVIA (États-Unis)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pollen_index": {
+        "name": "Indice pollinique",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          },
+          "dominant_allergen": {
+            "name": "Allergène dominant",
+            "state": {
+              "alder": "Aulne",
+              "ash": "Frêne",
+              "birch": "Bouleau",
+              "cypress": "Cyprès / genévrier / cèdre",
+              "elm": "Orme",
+              "hazel": "Noisetier",
+              "maple": "Érable",
+              "oak": "Chêne",
+              "olive": "Olivier",
+              "pine": "Pin",
+              "plane": "Platane",
+              "poplar": "Peuplier",
+              "grass": "Graminées",
+              "rye": "Seigle",
+              "chenopod": "Chénopode / amarante",
+              "mugwort": "Armoise",
+              "nettle": "Ortie / pariétaire",
+              "ragweed": "Ambroisie"
+            }
+          },
+          "dominant_category": {
+            "name": "Catégorie dominante",
+            "state": {
+              "tree": "Arbres",
+              "grass": "Graminées",
+              "weed": "Herbacées"
+            }
+          },
+          "in_season": {
+            "name": "En saison"
+          },
+          "weather_effect": {
+            "name": "Effet météo"
+          },
+          "weather_reasons": {
+            "name": "Facteurs météo"
+          },
+          "sources_used": {
+            "name": "Sources utilisées"
+          },
+          "forecast": {
+            "name": "Prévision"
+          }
+        }
+      },
+      "pollen_level": {
+        "name": "Niveau de pollen",
+        "state": {
+          "none": "Nul",
+          "very_low": "Très faible",
+          "low": "Faible",
+          "moderate": "Modéré",
+          "high": "Élevé",
+          "very_high": "Très élevé"
+        }
+      },
+      "pollen_index_now": {
+        "name": "Indice pollinique actuel",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          },
+          "weather_reasons": {
+            "name": "Facteurs météo"
+          }
+        }
+      },
+      "pollen_index_tomorrow": {
+        "name": "Indice pollinique demain",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          }
+        }
+      },
+      "allergy_risk": {
+        "name": "Risque allergique",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          },
+          "driver": {
+            "name": "Déclencheur principal",
+            "state": {
+              "alder": "Aulne",
+              "ash": "Frêne",
+              "birch": "Bouleau",
+              "cypress": "Cyprès / genévrier / cèdre",
+              "elm": "Orme",
+              "hazel": "Noisetier",
+              "maple": "Érable",
+              "oak": "Chêne",
+              "olive": "Olivier",
+              "pine": "Pin",
+              "plane": "Platane",
+              "poplar": "Peuplier",
+              "grass": "Graminées",
+              "rye": "Seigle",
+              "chenopod": "Chénopode / amarante",
+              "mugwort": "Armoise",
+              "nettle": "Ortie / pariétaire",
+              "ragweed": "Ambroisie",
+              "tree_category": "Arbres (catégorie)",
+              "grass_category": "Graminées (catégorie)",
+              "weed_category": "Herbacées (catégorie)"
+            }
+          },
+          "now": {
+            "name": "Actuel"
+          },
+          "forecast": {
+            "name": "Prévision"
+          }
+        }
+      },
+      "dominant_allergen": {
+        "name": "Allergène dominant",
+        "state": {
+          "none": "Aucun",
+          "alder": "Aulne",
+          "ash": "Frêne",
+          "birch": "Bouleau",
+          "cypress": "Cyprès / genévrier / cèdre",
+          "elm": "Orme",
+          "hazel": "Noisetier",
+          "maple": "Érable",
+          "oak": "Chêne",
+          "olive": "Olivier",
+          "pine": "Pin",
+          "plane": "Platane",
+          "poplar": "Peuplier",
+          "grass": "Graminées",
+          "rye": "Seigle",
+          "chenopod": "Chénopode / amarante",
+          "mugwort": "Armoise",
+          "nettle": "Ortie / pariétaire",
+          "ragweed": "Ambroisie"
+        }
+      },
+      "confidence": {
+        "name": "Fiabilité de la prévision"
+      },
+      "active_sources": {
+        "name": "Sources actives",
+        "state_attributes": {
+          "sources": {
+            "name": "Sources"
+          }
+        }
+      },
+      "category_tree": {
+        "name": "Pollen d'arbres",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          },
+          "in_season": {
+            "name": "En saison"
+          },
+          "forecast": {
+            "name": "Prévision"
+          }
+        }
+      },
+      "category_grass": {
+        "name": "Pollen de graminées",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          },
+          "in_season": {
+            "name": "En saison"
+          },
+          "forecast": {
+            "name": "Prévision"
+          }
+        }
+      },
+      "category_weed": {
+        "name": "Pollen d'herbacées",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          },
+          "in_season": {
+            "name": "En saison"
+          },
+          "forecast": {
+            "name": "Prévision"
+          }
+        }
+      },
+      "allergen_alder": {
+        "name": "Pollen d'aulne",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          },
+          "now": {
+            "name": "Actuel"
+          },
+          "forecast": {
+            "name": "Prévision"
+          }
+        }
+      },
+      "allergen_ash": {
+        "name": "Pollen de frêne",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          },
+          "now": {
+            "name": "Actuel"
+          },
+          "forecast": {
+            "name": "Prévision"
+          }
+        }
+      },
+      "allergen_birch": {
+        "name": "Pollen de bouleau",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          },
+          "now": {
+            "name": "Actuel"
+          },
+          "forecast": {
+            "name": "Prévision"
+          }
+        }
+      },
+      "allergen_cypress": {
+        "name": "Pollen de cyprès",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          },
+          "now": {
+            "name": "Actuel"
+          },
+          "forecast": {
+            "name": "Prévision"
+          }
+        }
+      },
+      "allergen_elm": {
+        "name": "Pollen d'orme",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          },
+          "now": {
+            "name": "Actuel"
+          },
+          "forecast": {
+            "name": "Prévision"
+          }
+        }
+      },
+      "allergen_hazel": {
+        "name": "Pollen de noisetier",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          },
+          "now": {
+            "name": "Actuel"
+          },
+          "forecast": {
+            "name": "Prévision"
+          }
+        }
+      },
+      "allergen_maple": {
+        "name": "Pollen d'érable",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          },
+          "now": {
+            "name": "Actuel"
+          },
+          "forecast": {
+            "name": "Prévision"
+          }
+        }
+      },
+      "allergen_oak": {
+        "name": "Pollen de chêne",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          },
+          "now": {
+            "name": "Actuel"
+          },
+          "forecast": {
+            "name": "Prévision"
+          }
+        }
+      },
+      "allergen_olive": {
+        "name": "Pollen d'olivier",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          },
+          "now": {
+            "name": "Actuel"
+          },
+          "forecast": {
+            "name": "Prévision"
+          }
+        }
+      },
+      "allergen_pine": {
+        "name": "Pollen de pin",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          },
+          "now": {
+            "name": "Actuel"
+          },
+          "forecast": {
+            "name": "Prévision"
+          }
+        }
+      },
+      "allergen_plane": {
+        "name": "Pollen de platane",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          },
+          "now": {
+            "name": "Actuel"
+          },
+          "forecast": {
+            "name": "Prévision"
+          }
+        }
+      },
+      "allergen_poplar": {
+        "name": "Pollen de peuplier",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          },
+          "now": {
+            "name": "Actuel"
+          },
+          "forecast": {
+            "name": "Prévision"
+          }
+        }
+      },
+      "allergen_grass": {
+        "name": "Pollen de graminées sauvages",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          },
+          "now": {
+            "name": "Actuel"
+          },
+          "forecast": {
+            "name": "Prévision"
+          }
+        }
+      },
+      "allergen_rye": {
+        "name": "Pollen de seigle",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          },
+          "now": {
+            "name": "Actuel"
+          },
+          "forecast": {
+            "name": "Prévision"
+          }
+        }
+      },
+      "allergen_chenopod": {
+        "name": "Pollen de chénopode",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          },
+          "now": {
+            "name": "Actuel"
+          },
+          "forecast": {
+            "name": "Prévision"
+          }
+        }
+      },
+      "allergen_mugwort": {
+        "name": "Pollen d'armoise",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          },
+          "now": {
+            "name": "Actuel"
+          },
+          "forecast": {
+            "name": "Prévision"
+          }
+        }
+      },
+      "allergen_nettle": {
+        "name": "Pollen d'ortie",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          },
+          "now": {
+            "name": "Actuel"
+          },
+          "forecast": {
+            "name": "Prévision"
+          }
+        }
+      },
+      "allergen_ragweed": {
+        "name": "Pollen d'ambroisie",
+        "state_attributes": {
+          "level": {
+            "name": "Niveau",
+            "state": {
+              "none": "Nul",
+              "very_low": "Très faible",
+              "low": "Faible",
+              "moderate": "Modéré",
+              "high": "Élevé",
+              "very_high": "Très élevé"
+            }
+          },
+          "confidence": {
+            "name": "Fiabilité"
+          },
+          "sources": {
+            "name": "Sources"
+          },
+          "now": {
+            "name": "Actuel"
+          },
+          "forecast": {
+            "name": "Prévision"
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "pollen_alert": {
+        "name": "Alerte pollen",
+        "state_attributes": {
+          "threshold": {
+            "name": "Seuil"
+          },
+          "now": {
+            "name": "Actuel"
+          },
+          "tomorrow": {
+            "name": "Demain"
+          },
+          "driver": {
+            "name": "Déclencheur principal",
+            "state": {
+              "alder": "Aulne",
+              "ash": "Frêne",
+              "birch": "Bouleau",
+              "cypress": "Cyprès / genévrier / cèdre",
+              "elm": "Orme",
+              "hazel": "Noisetier",
+              "maple": "Érable",
+              "oak": "Chêne",
+              "olive": "Olivier",
+              "pine": "Pin",
+              "plane": "Platane",
+              "poplar": "Peuplier",
+              "grass": "Graminées",
+              "rye": "Seigle",
+              "chenopod": "Chénopode / amarante",
+              "mugwort": "Armoise",
+              "nettle": "Ortie / pariétaire",
+              "ragweed": "Ambroisie",
+              "tree_category": "Arbres (catégorie)",
+              "grass_category": "Graminées (catégorie)",
+              "weed_category": "Herbacées (catégorie)"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -291,7 +291,7 @@ def _personal(
             if cat is None or cat.value is None:
                 continue
             fused = FusedValue(cat.value, cat.confidence * 0.6, cat.spread, {})
-            name = f"{ALLERGEN_CATEGORY[allergen].value} (category)"
+            name = f"{ALLERGEN_CATEGORY[allergen].value}_category"
         if best is None or (fused.value or 0) > (best.value or 0):
             best, best_name = fused, name
     if best is None:

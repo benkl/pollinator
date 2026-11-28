@@ -120,7 +120,7 @@ def test_personal_risk_and_category_fallback():
     ragweed_user = build_report(
         readings, weights, today=APRIL, latitude=50, selected=[Allergen.RAGWEED]
     ).days[0]
-    assert ragweed_user.personal.driver == "weed (category)"
+    assert ragweed_user.personal.driver == "weed_category"
     assert ragweed_user.personal.value == ragweed_user.categories[Category.WEED].value
 
 

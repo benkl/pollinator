@@ -36,6 +36,7 @@
 - 🤧 **Personal allergy risk.** Pick your allergens and get a risk sensor and alert for *your* plants, not a generic index.
 - 🧭 **Works everywhere.** A seasonal model that accounts for latitude and hemisphere gives an informed estimate even where no provider has coverage.
 - 🔑 **Free by default.** Three providers need no API key. Keys only add more data.
+- 🗣️ **Fully localized** in English, German and French: setup, options, entity names, states and attributes.
 - 🔒 **Private.** No account required. API keys and coordinates are redacted from diagnostics and never appear in error messages.
 
 ## Installation
@@ -118,7 +119,7 @@ The engine (`custom_components/pollinator/engine/`) has no Home Assistant depend
 | **Forecast confidence** *(diagnostic)* | Confidence of today's overall value, in %. |
 | **Active sources** *(diagnostic)* | Providers currently contributing, with per-source status, errors, data region and attribution. |
 
-All entities are translated (English, German) and grouped under one service device per location.
+All entities are grouped under one service device per location.
 
 ![Pollinator integration page listing two locations](docs/images/integration.png)
 
@@ -169,6 +170,25 @@ automation:
 Copy [`docs/dashboard.yaml`](docs/dashboard.yaml) into a dashboard's raw configuration editor
 and replace `home` with your location's name. It uses only built-in cards.
 </details>
+
+## Languages
+
+| Language | Setup & options | Entity names | States | Attribute names & values |
+| --- | :---: | :---: | :---: | :---: |
+| 🇬🇧 English | ✅ | ✅ | ✅ | ✅ |
+| 🇩🇪 Deutsch | ✅ | ✅ | ✅ | ✅ |
+| 🇫🇷 Français | ✅ | ✅ | ✅ | ✅ |
+
+Home Assistant generates entity IDs from the entity names in your **system language**, so in
+German or French the IDs differ from the English examples in this README (for example
+`sensor.home_birkenpollen` or `sensor.home_pollen_de_bouleau` instead of
+`sensor.home_birch_pollen`). Look them up on the device page. Plant names, levels, the dominant
+allergen and the alert's main trigger are all translated. Provider names and DWD's official region
+names stay in their original language.
+
+Want another language? Copy `custom_components/pollinator/translations/en.json` to `<lang>.json`,
+translate the values (keep keys and `{placeholders}`), and open a PR. `tests/test_translations.py`
+checks that the file is complete.
 
 ## Privacy
 

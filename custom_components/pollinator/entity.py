@@ -23,7 +23,6 @@ class PollinatorEntity(CoordinatorEntity[PollinatorCoordinator]):
             identifiers={(DOMAIN, entry.entry_id)},
             name=entry.title,
             manufacturer="Pollinator",
-            model="Multi-source pollen fusion",
             entry_type=DeviceEntryType.SERVICE,
         )
 
