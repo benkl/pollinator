@@ -205,7 +205,7 @@
         "name": "Birch pollen"
       },
       "allergen_cypress": {
-        "name": "Cypress / juniper / cedar pollen"
+        "name": "Cypress pollen"
       },
       "allergen_elm": {
         "name": "Elm pollen"
@@ -226,25 +226,25 @@
         "name": "Pine pollen"
       },
       "allergen_plane": {
-        "name": "Plane / sycamore pollen"
+        "name": "Plane tree pollen"
       },
       "allergen_poplar": {
-        "name": "Poplar / cottonwood pollen"
+        "name": "Poplar pollen"
       },
       "allergen_grass": {
-        "name": "Grasses (Poaceae) pollen"
+        "name": "Grasses pollen"
       },
       "allergen_rye": {
         "name": "Rye pollen"
       },
       "allergen_chenopod": {
-        "name": "Goosefoot / amaranth pollen"
+        "name": "Goosefoot pollen"
       },
       "allergen_mugwort": {
         "name": "Mugwort pollen"
       },
       "allergen_nettle": {
-        "name": "Nettle / pellitory pollen"
+        "name": "Nettle pollen"
       },
       "allergen_ragweed": {
         "name": "Ragweed pollen"

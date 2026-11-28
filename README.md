@@ -1,126 +1,208 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+<p align="center">
+  <img src="custom_components/pollinator/brand/icon.png" width="128" height="128" alt="Pollinator logo">
+</p>
 
-# Pollinator
+<h1 align="center">Pollinator</h1>
 
-**Multi-source pollen monitoring for Home Assistant.** Pollinator queries
-every pollen provider that covers your location, normalises them onto one
-scale, and combines them into a single estimate with a confidence score. It
-also adjusts for weather and falls back to a seasonal model when no provider
-covers you.
+<p align="center">
+  <b>Pollen monitor for Home Assistant that combines several data sources.</b><br>
+  One confidence-scored pollen forecast built from every provider that covers your location.
+</p>
 
-## Why fuse sources?
+<p align="center">
+  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg?logo=homeassistantcommunitystore&logoColor=white" alt="HACS Custom"></a>
+  <a href="https://github.com/benkl/pollinator/releases"><img src="https://img.shields.io/github/v/release/benkl/pollinator?display_name=tag&sort=semver" alt="Latest release"></a>
+  <a href="https://github.com/benkl/pollinator/actions/workflows/validate.yml"><img src="https://github.com/benkl/pollinator/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
+  <img src="https://img.shields.io/badge/Home%20Assistant-2025.8%2B-41BDF5?logo=homeassistant&logoColor=white" alt="Home Assistant 2025.8+">
+  <a href="https://github.com/benkl/pollinator/releases"><img src="https://img.shields.io/github/downloads/benkl/pollinator/total" alt="Downloads"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/benkl/pollinator" alt="MIT License"></a>
+</p>
 
-Every pollen provider is wrong in its own way. Regional expert forecasts (DWD)
-are coarse in space, atmospheric models (CAMS) miss local vegetation,
-commercial APIs differ wildly in which plants they track, and US indices
-publish only a single number. Pollinator combines them:
+<p align="center">
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=benkl&repository=pollinator&category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open your Home Assistant instance and open this repository in HACS."></a>
+  <a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=pollinator"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open your Home Assistant instance and start setting up Pollinator."></a>
+</p>
 
-| Step | What happens |
-| --- | --- |
-| **Normalise** | Each provider's native scale becomes a continuous 0–5 index (0 none · 1 very low · 2 low · 3 moderate · 4 high · 5 very high). Concentrations use *taxon-specific* clinical thresholds, so 25 grains/m³ of ragweed rates higher than 25 grains/m³ of birch. |
-| **Weight** | Each observation's weight = provider reliability × data quality × freshness × forecast-horizon decay. |
-| **Fuse robustly** | An iteratively re-weighted mean (Cauchy M-estimator) down-weights outliers, so one bad provider can't drag the result. |
-| **Score confidence** | Confidence = support (how much weight backs the value) × agreement (how closely providers agree). |
-| **Keep it consistent** | A category is never lower than its worst plant, and the overall index never lower than its worst category. |
-| **Fill gaps** | Past a provider's forecast horizon, its last day carries forward with fading weight. A latitude- and hemisphere-aware phenology model is always present as a low-weight prior. |
-| **Weather** | Open-Meteo weather adjusts the seasonal prior: rain lowers it, dry wind raises it, cold suppresses it. When it is raining right now, the *Pollen index now* sensor lowers daily forecasts. |
+![Pollinator dashboard showing allergy risk, a 5-day outlook and two monitored locations](docs/images/dashboard.png)
 
-## Data sources
+<p align="center"><sub>Real data from 28 November 2026: Austin, TX (pollen.com) and Freiburg, DE (Deutscher Wetterdienst + CAMS). The view is in <a href="docs/dashboard.yaml"><code>docs/dashboard.yaml</code></a>.</sub></p>
 
-| Source | Coverage | Key | Data | Weight |
-| --- | --- | --- | --- | --- |
-| [Deutscher Wetterdienst](https://www.dwd.de/pollenflug) | Germany (27 regions) | – | 8 plants, 3 days, expert forecast | 1.0 |
-| [Google Pollen API](https://developers.google.com/maps/documentation/pollen) | ~65 countries | ✓ | tree/grass/weed + ~15 plants, 5 days | 0.9 |
-| [Open-Meteo / CAMS](https://open-meteo.com/en/docs/air-quality-api) | Europe | – | 6 plants, hourly concentrations, 4 days | 0.8 |
-| [Pollen.com (IQVIA)](https://www.pollen.com) | USA (ZIP) | – | overall index + top triggers, 2 days | 0.75 |
-| [Ambee](https://www.getambee.com) | global | ✓ | near real-time counts per plant | 0.75 |
-| [Tomorrow.io](https://www.tomorrow.io) | varies by plan | ✓ | tree/grass/weed index, 5 days | 0.7 |
-| Seasonal model | everywhere | – | climatological prior | 0.15 |
-| [Open-Meteo weather](https://open-meteo.com) | everywhere | – | rain, wind, humidity, temperature | – |
+## Highlights
 
-Free sources are pre-selected based on your location. API keys are optional
-and checked when you enter them. Each provider is polled on its own schedule
-(DWD and pollen.com every 3 h, Google every 6 h to stay inside the free tier).
-A failing provider is backed off and its last good data is used until it
-expires.
+- 🌍 **Six providers, one answer.** Deutscher Wetterdienst, Open-Meteo/CAMS, pollen.com, Google Pollen, Tomorrow.io and Ambee are merged with outlier-resistant weighting.
+- 🎯 **Confidence score.** Shows how much data backs today's value and how closely the providers agree.
+- 🌦️ **Weather-aware.** Rain washes pollen out of the air, while dry wind spreads it. The *now* sensor reacts to rain that is falling right now.
+- 🗓️ **5-day forecast** on every sensor. Past a provider's last forecast day, its final value carries forward with fading weight, then a seasonal model takes over.
+- 🤧 **Personal allergy risk.** Pick your allergens and get a risk sensor and alert for *your* plants, not a generic index.
+- 🧭 **Works everywhere.** A seasonal model that accounts for latitude and hemisphere gives an informed estimate even where no provider has coverage.
+- 🔑 **Free by default.** Three providers need no API key. Keys only add more data.
+- 🔒 **Private.** No account required. API keys and coordinates are redacted from diagnostics and never appear in error messages.
 
 ## Installation
 
-1. HACS → ⋮ → *Custom repositories* → add `https://github.com/benkl/pollinator`
-   (category *Integration*), then install **Pollinator**.
-2. Restart Home Assistant.
-3. *Settings → Devices & services → Add integration → Pollinator*.
+### HACS (recommended)
 
-Manual install: copy `custom_components/pollinator` into your
-`config/custom_components` folder.
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=benkl&repository=pollinator&category=integration)
 
-### Setup
+1. Click the button above, or go to **HACS → ⋮ → Custom repositories**, add `https://github.com/benkl/pollinator` and choose type **Integration**.
+2. Install **Pollinator** and restart Home Assistant.
+3. Add the integration:
 
-1. **Location** – drop a pin on the map (defaults to your home) or search
-   for a town or postcode. Add the integration again to monitor more
-   locations.
-2. **Sources** – review the detected coverage (country, CAMS domain, DWD
-   region, US ZIP) and add any API keys.
-3. **Your allergies** – choose the plants you react to and an alert
-   threshold.
+   [![Open your Home Assistant instance and start setting up Pollinator.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=pollinator)
 
-Everything except the location can be changed later under *Configure*.
+### Manual
+
+Download `pollinator.zip` from the [latest release](https://github.com/benkl/pollinator/releases/latest),
+extract it into `config/custom_components/pollinator/`, and restart Home Assistant.
+
+## Setup
+
+![Setup: pick a location, review detected sources, choose your allergens](docs/images/setup.png)
+
+1. **Location.** Drop a pin (your home is the default) or search for a town or postcode. Add the integration again for each additional location you want to monitor.
+2. **Data sources.** Pollinator detects which providers cover the location (country, CAMS domain, DWD region, US ZIP) and pre-selects the free ones. Optionally add API keys, which are tested on entry.
+3. **Your allergies.** Choose the plants you react to and the level at which the alert switches on.
+
+Change sources, keys, allergens or the threshold at any time with **Configure**.
+
+## Data sources
+
+| Provider | Coverage | API key | What it adds | Weight |
+| --- | --- | :---: | --- | :---: |
+| [Deutscher Wetterdienst](https://www.dwd.de/pollenflug) | 🇩🇪 Germany, 27 regions | – | Expert forecast from the national measurement network, 8 plants, 3 days | 1.0 |
+| [Google Pollen API](https://developers.google.com/maps/documentation/pollen) | ~65 countries | [Get key](https://console.cloud.google.com/apis/library/pollen.googleapis.com) | Tree/grass/weed and ~15 plants, 5 days, 1 km | 0.9 |
+| [Open-Meteo / CAMS](https://open-meteo.com/en/docs/air-quality-api) | 🇪🇺 Europe | – | Hourly concentrations for 6 plants, 4 days | 0.8 |
+| [Pollen.com (IQVIA)](https://www.pollen.com) | 🇺🇸 USA, by ZIP | – | Overall index and top trigger plants, 2 days | 0.75 |
+| [Ambee](https://www.getambee.com) | Global | [Get key](https://api-dashboard.getambee.com) | Near-real-time counts per plant | 0.75 |
+| [Tomorrow.io](https://www.tomorrow.io/weather-api/) | Varies by plan | [Get key](https://app.tomorrow.io/development/keys) | Tree/grass/weed index, 5 days | 0.7 |
+| Seasonal model | Everywhere | – | Climatological prior (low weight) | 0.15 |
+| [Open-Meteo weather](https://open-meteo.com) | Everywhere | – | Rain, wind, humidity and temperature adjustments | – |
+
+Each provider is polled on its own schedule: CAMS hourly, DWD and pollen.com every 3 h, Google
+every 6 h (well within its free allowance). A failing provider is backed off, and its last good
+data keeps contributing until it expires.
+
+## How the fusion works
+
+<details>
+<summary><b>From six provider scales to one number</b></summary>
+
+| Step | What happens |
+| --- | --- |
+| **Normalise** | Every native scale is mapped to a continuous 0–5 index (0 none · 1 very low · 2 low · 3 moderate · 4 high · 5 very high). Raw concentrations are converted with thresholds specific to each plant, so 25 grains/m³ of ragweed rates higher than 25 grains/m³ of birch. |
+| **Weight** | Each observation's weight = provider reliability × data quality × freshness × forecast-horizon decay. |
+| **Fuse robustly** | An iteratively re-weighted mean (Cauchy M-estimator) down-weights outliers, so one provider that is off can't skew the result. |
+| **Score confidence** | Support (how much weight backs the value) × agreement (how closely providers agree). |
+| **Stay consistent** | A category is never lower than its worst plant, and the overall index never lower than its worst category. |
+| **Fill gaps** | Past a provider's forecast horizon, its last value carries forward with fading weight. The seasonal prior handles locations without coverage. |
+| **Adjust for weather** | Heavy or persistent rain, cold days, and dry windy days shift the prior. Rain falling right now lowers the *now* value from daily-resolution providers. |
+
+The engine (`custom_components/pollinator/engine/`) has no Home Assistant dependencies and is covered by unit tests.
+</details>
 
 ## Entities
 
+![Pollinator device page with all sensors](docs/images/device.png)
+
 | Entity | Description |
 | --- | --- |
-| `sensor.<name>_pollen_index` | Overall index today (0–5). Attributes: level, confidence, per-source values, dominant allergen, in-season flags, weather effect, 5-day `forecast`. |
-| `sensor.<name>_pollen_level` | The same value as an enum (`none` … `very_high`) for automations. |
-| `sensor.<name>_pollen_index_now` | Current conditions: hourly CAMS values plus current rain. |
-| `sensor.<name>_pollen_index_tomorrow` | Tomorrow's overall index. |
-| `sensor.<name>_allergy_risk` | **Your** risk: the worst of your selected allergens, falling back to the plant's category if no provider tracks that plant. |
-| `sensor.<name>_tree/grass/weed_pollen` | Category indices with forecast. |
-| `sensor.<name>_<plant>_pollen` | One sensor for each plant a provider tracks or you selected (birch, grass, ragweed, …). |
-| `sensor.<name>_dominant_allergen` | The plant with the highest level today. |
-| `binary_sensor.<name>_pollen_alert` | On when today's allergy risk is at or above your threshold. The `tomorrow` attribute gives an advance warning. |
-| `sensor.<name>_forecast_confidence` | Diagnostic: fused confidence in %. |
-| `sensor.<name>_active_sources` | Diagnostic: providers contributing, with per-source status, errors and attribution. |
+| **Pollen index** | Overall index for today (0–5). Attributes: `level`, `confidence`, per-source `sources`, `dominant_allergen`, `in_season`, `weather_effect`, 5-day `forecast`. |
+| **Pollen level** | The same value as an enum (`none` … `very_high`), convenient for automations. |
+| **Pollen index now** | Current conditions using hourly CAMS data and current rain. |
+| **Pollen index tomorrow** | Tomorrow's overall index. |
+| **Allergy risk** | Your risk: the highest of your selected allergens. If no provider tracks a plant individually, its category value is used instead. |
+| **Tree / Grass / Weed pollen** | Category indices with forecast and in-season flag. |
+| **〈Plant〉 pollen** | One sensor for each plant a provider tracks or you selected: birch, hazel, alder, ash, grasses, rye, ragweed, mugwort, olive, cypress and more. |
+| **Dominant allergen** | The plant with the highest level today. |
+| **Pollen alert** *(binary)* | On when today's allergy risk reaches your threshold. The `tomorrow` attribute gives advance warning. |
+| **Forecast confidence** *(diagnostic)* | Confidence of today's overall value, in %. |
+| **Active sources** *(diagnostic)* | Providers currently contributing, with per-source status, errors, data region and attribution. |
 
-### Example: close the windows before a bad day
+All entities are translated (English, German) and grouped under one service device per location.
+
+![Pollinator integration page listing two locations](docs/images/integration.png)
+
+## Examples
+
+<details>
+<summary><b>Notify me the evening before a bad pollen day</b></summary>
 
 ```yaml
 automation:
-  - alias: Pollen alert for tomorrow
-    trigger:
-      - platform: time
+  - alias: Pollen warning for tomorrow
+    triggers:
+      - trigger: time
         at: "20:00:00"
-    condition:
+    conditions:
       - condition: template
         value_template: "{{ state_attr('binary_sensor.home_pollen_alert', 'tomorrow') }}"
-    action:
-      - service: notify.mobile_app_phone
+    actions:
+      - action: notify.mobile_app_phone
         data:
+          title: "🤧 High pollen tomorrow"
           message: >
-            High pollen tomorrow
-            ({{ state_attr('sensor.home_allergy_risk', 'forecast')[1].level }},
-            mostly {{ states('sensor.home_dominant_allergen') }}). Keep windows shut.
+            {{ state_attr('sensor.home_allergy_risk', 'forecast')[1].level | replace('_', ' ') }}
+            risk, mostly {{ states('sensor.home_dominant_allergen') }}. Keep the windows shut.
 ```
+</details>
+
+<details>
+<summary><b>Run the air purifier while pollen is high</b></summary>
+
+```yaml
+automation:
+  - alias: Purifier on high pollen
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.home_pollen_index_now
+        above: 3.5
+    actions:
+      - action: fan.turn_on
+        target:
+          entity_id: fan.bedroom_purifier
+```
+</details>
+
+<details>
+<summary><b>Dashboard from the screenshot</b></summary>
+
+Copy [`docs/dashboard.yaml`](docs/dashboard.yaml) into a dashboard's raw configuration editor
+and replace `home` with your location's name. It uses only built-in cards.
+</details>
 
 ## Privacy
 
-During setup, coordinates are sent once to Open-Meteo's geocoder (if you
-search) or to OpenStreetMap Nominatim (to look up country and postcode).
-During polling, coordinates go only to the providers you enabled. API keys
-and coordinates are redacted from diagnostics, and API keys never appear in
-error messages.
+Coordinates are sent once during setup to Open-Meteo's geocoder (if you search) and to
+OpenStreetMap Nominatim (to determine country and postcode). After that, they go only to the
+providers you enabled. Diagnostics redact API keys, coordinates and postcodes.
+
+## Troubleshooting
+
+- **A source shows `unsupported`.** The provider doesn't cover the location. It is retried once a day.
+- **A source shows `auth_failed`.** The API key was rejected. Update it under **Configure**.
+- **Wrong DWD region near a border.** Pick the correct region under **Configure**.
+- **Debug logging:**
+  ```yaml
+  logger:
+    logs:
+      custom_components.pollinator: debug
+  ```
+- When filing an [issue](https://github.com/benkl/pollinator/issues/new/choose), attach the diagnostics from the device page.
 
 ## Development
 
 ```bash
 uv venv --python 3.14 && uv pip install pytest-homeassistant-custom-component
 .venv/bin/python -m pytest
+uvx ruff check custom_components tests
 ```
 
-The fusion engine (`custom_components/pollinator/engine`) has no Home
-Assistant dependencies. To add a provider, subclass `PollenSource`, return
-`SourceReading`s on the 0–5 scale, and register it in `engine/sources/__init__.py`.
+To add a provider, subclass `PollenSource` in `engine/sources/`, return `SourceReading`s on the
+0–5 scale, and register it in `engine/sources/__init__.py`. Releases are built by
+[`release.yml`](.github/workflows/release.yml): publishing a GitHub release stamps the version
+into `manifest.json` and attaches `pollinator.zip` for HACS.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) © Benjamin Kleinert. Pollen data © the respective providers (see each
+sensor's attribution). Weather data by [Open-Meteo.com](https://open-meteo.com) (CC BY 4.0).

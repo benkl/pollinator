@@ -205,7 +205,7 @@
         "name": "Birke-Pollen"
       },
       "allergen_cypress": {
-        "name": "Zypresse / Wacholder / Zeder-Pollen"
+        "name": "Zypressen-Pollen"
       },
       "allergen_elm": {
         "name": "Ulme-Pollen"
@@ -226,7 +226,7 @@
         "name": "Kiefer-Pollen"
       },
       "allergen_plane": {
-        "name": "Platane-Pollen"
+        "name": "Platanen-Pollen"
       },
       "allergen_poplar": {
         "name": "Pappel-Pollen"
@@ -238,13 +238,13 @@
         "name": "Roggen-Pollen"
       },
       "allergen_chenopod": {
-        "name": "Gänsefuß / Amarant-Pollen"
+        "name": "Gänsefuß-Pollen"
       },
       "allergen_mugwort": {
         "name": "Beifuß-Pollen"
       },
       "allergen_nettle": {
-        "name": "Brennnessel / Glaskraut-Pollen"
+        "name": "Brennnessel-Pollen"
       },
       "allergen_ragweed": {
         "name": "Ambrosia-Pollen"

@@ -1,0 +1,66 @@
+# Dashboard view shown in the README screenshot.
+# Dashboard → ⋮ → Edit → ⋮ → Raw configuration editor, then paste under `views:`.
+# Replace `home` with your Pollinator location's name (e.g. sensor.berlin_pollen_index).
+- title: Pollen
+  path: pollen
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Home
+      icon: mdi:map-marker
+    - type: gauge
+      entity: sensor.home_allergy_risk
+      name: My allergy risk
+      min: 0
+      max: 5
+      needle: true
+      severity:
+        green: 0
+        yellow: 2
+        red: 3.5
+      grid_options:
+        columns: 12
+        rows: 3
+    - type: tile
+      entity: sensor.home_pollen_level
+      name: Pollen level
+    - type: tile
+      entity: sensor.home_dominant_allergen
+      name: Dominant
+    - type: tile
+      entity: binary_sensor.home_pollen_alert
+      name: Alert
+    - type: tile
+      entity: sensor.home_pollen_index_tomorrow
+      name: Tomorrow
+  - type: grid
+    cards:
+    - type: heading
+      heading: 5-day outlook
+      icon: mdi:calendar-range
+    - type: markdown
+      content: |-
+        {% set o = state_attr('sensor.home_pollen_index','forecast') or [] %}
+        {% set r = state_attr('sensor.home_allergy_risk','forecast') or [] %}
+        | | Pollen | Level | My risk | Conf. |
+        |:--|:--|:--|:--|--:|
+        {% for d in o -%}
+        | **{{ as_timestamp(d.date ~ 'T12:00:00') | timestamp_custom('%a') }}** | {{ '●' * (d.value | round(0) | int) }}{{ '○' * (5 - (d.value | round(0) | int)) }} | {{ d.level | replace('_',' ') }} | {{ r[loop.index0].level | replace('_',' ') }} | {{ d.confidence }}% |
+        {% endfor %}
+      grid_options:
+        columns: 12
+    - type: tile
+      entity: sensor.home_tree_pollen
+      name: Trees
+    - type: tile
+      entity: sensor.home_grass_pollen
+      name: Grasses
+    - type: tile
+      entity: sensor.home_weed_pollen
+      name: Weeds
+    - type: tile
+      entity: sensor.home_ragweed_pollen
+      name: Ragweed

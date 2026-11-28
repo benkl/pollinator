@@ -1,7 +1,13 @@
 {
   "domain": "pollinator",
   "name": "Pollinator",
-  "codeowners": ["@benkl"],
+  "categories": [
+    "weather_alerts.air_quality_pollen",
+    "health_wellbeing"
+  ],
+  "codeowners": [
+    "@benkl"
+  ],
   "config_flow": true,
   "documentation": "https://github.com/benkl/pollinator",
   "integration_type": "service",

@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    name: Build pollinator.zip
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Stamp version from tag
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="${TAG#v}"
+          jq --arg v "$version" '.version = $v' custom_components/pollinator/manifest.json > manifest.tmp
+          mv manifest.tmp custom_components/pollinator/manifest.json
+
+      - name: Zip integration
+        working-directory: custom_components/pollinator
+        run: zip -r "$GITHUB_WORKSPACE/pollinator.zip" . -x "__pycache__/*" "*/__pycache__/*"
+
+      - name: Upload asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" pollinator.zip --clobber

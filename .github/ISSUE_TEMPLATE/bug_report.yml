@@ -1,0 +1,54 @@
+name: Bug report
+description: Something isn't working as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please attach **diagnostics** (Settings → Devices & services →
+        Pollinator → ⋮ → Download diagnostics). API keys and coordinates are redacted automatically.
+  - type: input
+    id: version
+    attributes:
+      label: Pollinator version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+      placeholder: 2026.10.4
+    validations:
+      required: true
+  - type: dropdown
+    id: sources
+    attributes:
+      label: Affected data sources
+      multiple: true
+      options:
+        - Deutscher Wetterdienst
+        - Open-Meteo / CAMS
+        - Pollen.com
+        - Google Pollen API
+        - Tomorrow.io
+        - Ambee
+        - Seasonal model / fusion
+        - Setup / options flow
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Enable debug logging for `custom_components.pollinator` and paste relevant lines.
+      render: text
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Drag the downloaded diagnostics file here.
