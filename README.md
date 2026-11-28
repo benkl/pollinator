@@ -266,6 +266,20 @@ To add a provider, subclass `PollenSource` in `engine/sources/`, return `SourceR
 [`release.yml`](.github/workflows/release.yml): publishing a GitHub release stamps the version
 into `manifest.json` and attaches `pollinator.zip` for HACS.
 
+## Part of the benkl cards
+
+Four Home Assistant cards that share one [design language](https://github.com/benkl/benkl-design): the same 4 px grid,
+seven type sizes and Nordic data colours, so they sit together on a dashboard.
+
+| Card | |
+| --- | --- |
+| [Skyscape](https://github.com/benkl/skyscape-weather-card) | Animated, illustrated weather with an hourly and daily information panel |
+| **Pollinator** | Pollen forecast fused from up to six sources, with allergy risk |
+| [Hygrometer](https://github.com/benkl/hygrometer-card) | Temperature and humidity sparklines, one quiet row per room |
+| [Parcels](https://github.com/benkl/ha-parcels-17track) | 17TRACK parcels with status, notifications and an add form |
+
+[![The four benkl cards side by side](https://raw.githubusercontent.com/benkl/benkl-design/main/docs/images/gallery-light.png)](https://benkl.github.io/benkl-design/)
+
 ## License
 
 [MIT](LICENSE) © Benjamin Kleinert. Pollen data © the respective providers (see each
