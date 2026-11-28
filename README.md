@@ -36,6 +36,7 @@
 - 🤧 **Personal allergy risk.** Pick your allergens and get a risk sensor and alert for *your* plants, not a generic index.
 - 🧭 **Works everywhere.** A seasonal model that accounts for latitude and hemisphere gives an informed estimate even where no provider has coverage.
 - 🔑 **Free by default.** Three providers need no API key. Keys only add more data.
+- 🃏 **Built-in dashboard card.** One compact card shows the level, your risk, categories, top allergens and the 5-day outlook. It loads automatically, with no extra install.
 - 🗣️ **Fully localized** in English, German and French: setup, options, entity names, states and attributes.
 - 🔒 **Private.** No account required. API keys and coordinates are redacted from diagnostics and never appear in error messages.
 
@@ -65,6 +66,48 @@ extract it into `config/custom_components/pollinator/`, and restart Home Assista
 3. **Your allergies.** Choose the plants you react to and the level at which the alert switches on.
 
 Change sources, keys, allergens or the threshold at any time with **Configure**.
+
+## Pollinator card
+
+![Pollinator card in light and dark theme](docs/images/card.png)
+
+The integration includes a dashboard card that shows the most important indicators for a
+location at a glance:
+
+- **Pollen index ring** with the level, dominant allergen, forecast confidence and number of live sources
+- **My risk / Now / Tomorrow**, each colour-coded by level
+- **Trees, grasses and weeds** as bars, with a green dot for categories in season
+- **Active allergens**: the highest-rated plants as chips
+- **5-day outlook**: bars coloured by level and faded by confidence. A tick marks the other metric (overall pollen or your personal risk) wherever it differs.
+- An **alert badge** when your personal threshold is reached
+
+Every element opens the matching entity's details when clicked. The card follows your
+light or dark theme and the Home Assistant language (English, German, French).
+
+**Adding it:** edit a dashboard → **Add card** → search for **Pollinator**. Nothing else to
+install: the integration serves the card and loads it for you.
+
+![Visual card editor](docs/images/card_editor.png)
+
+```yaml
+type: custom:pollinator-card
+device: 1155d0288bd5398a722999b890319a6e  # pick it in the visual editor
+forecast_metric: personal
+```
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `device` | first Pollinator location | The location (device) to show. |
+| `title` | device name | Custom header text. |
+| `show_categories` | `true` | Tree / grass / weed bars. |
+| `show_allergens` | `true` | Chips for the highest-rated active allergens. |
+| `max_allergens` | `4` | How many allergen chips to show (0 hides them). |
+| `show_forecast` | `true` | The 5-day outlook. |
+| `forecast_metric` | `overall` | `overall` pollen index or `personal` allergy risk for the forecast bars. |
+
+![Compact and quiet variants](docs/images/card_variants.png)
+
+<sub>Left: compact (`show_categories: false`, `show_allergens: false`). Right: a location in winter with two live sources.</sub>
 
 ## Data sources
 
@@ -201,6 +244,7 @@ providers you enabled. Diagnostics redact API keys, coordinates and postcodes.
 - **A source shows `unsupported`.** The provider doesn't cover the location. It is retried once a day.
 - **A source shows `auth_failed`.** The API key was rejected. Update it under **Configure**.
 - **Wrong DWD region near a border.** Pick the correct region under **Configure**.
+- **The card says "Custom element doesn't exist" after an update.** Reload the browser tab or app (the card URL includes the version, so a reload picks up the new file).
 - **Debug logging:**
   ```yaml
   logger:

@@ -21,6 +21,8 @@ jobs:
           version="${TAG#v}"
           jq --arg v "$version" '.version = $v' custom_components/pollinator/manifest.json > manifest.tmp
           mv manifest.tmp custom_components/pollinator/manifest.json
+          sed -i "s/^const VERSION = \".*\";/const VERSION = \"$version\";/" custom_components/pollinator/frontend/pollinator-card.js
+          grep -q "const VERSION = \"$version\";" custom_components/pollinator/frontend/pollinator-card.js
 
       - name: Zip integration
         working-directory: custom_components/pollinator

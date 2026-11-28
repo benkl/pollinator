@@ -33,3 +33,6 @@ DEFAULT_ALERT_THRESHOLD: Final = 3.5
 UPDATE_INTERVAL: Final = timedelta(minutes=30)
 WEATHER_REFRESH: Final = timedelta(hours=1)
 FORECAST_DAYS: Final = 5
+
+CARD_URL_BASE: Final = "/pollinator_static"
+CARD_FILENAME: Final = "pollinator-card.js"
