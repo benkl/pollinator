@@ -1,0 +1,259 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Standort",
+        "description": "Wähle den Standort auf der Karte oder suche nach einem Ort bzw. einer Postleitzahl.",
+        "data": {
+          "name": "Name",
+          "location": "Standort",
+          "search": "Ort suchen (optional)"
+        },
+        "data_description": {
+          "search": "Wenn ausgefüllt, ersetzt das Suchergebnis die Kartenposition."
+        }
+      },
+      "place": {
+        "title": "Ort auswählen",
+        "data": {
+          "place": "Ort"
+        }
+      },
+      "sources": {
+        "title": "Datenquellen",
+        "description": "Für diesen Ort erkannt: {coverage}\n\nJede zusätzliche Quelle macht die kombinierte Schätzung robuster. Ein Saisonmodell und Wetterdaten von Open-Meteo werden immer genutzt.",
+        "data": {
+          "free_sources": "Kostenlose Quellen",
+          "dwd_region": "DWD-Vorhersageregion",
+          "zip": "US-Postleitzahl (pollen.com)",
+          "google_api_key": "Google-Pollen-API-Schlüssel",
+          "tomorrow_io_api_key": "Tomorrow.io-API-Schlüssel",
+          "ambee_api_key": "Ambee-API-Schlüssel"
+        },
+        "data_description": {
+          "free_sources": "Open-Meteo deckt Europa ab (CAMS-Modell), der DWD Deutschland, pollen.com die USA.",
+          "dwd_region": "Aus den Koordinaten vorausgewählt; ändern, falls dein Ort an einer Regionsgrenze liegt.",
+          "google_api_key": "Optional. Beste weltweite Abdeckung (≈65 Länder), 5-Tage-Vorhersage mit Pflanzendetails.",
+          "tomorrow_io_api_key": "Optional. Baum-, Gräser- und Kräuterindex.",
+          "ambee_api_key": "Optional. Nahezu Echtzeit-Messwerte pro Pflanzenart."
+        }
+      },
+      "allergens": {
+        "title": "Deine Allergien",
+        "description": "Der persönliche Allergierisiko-Sensor und der Alarm beruhen auf diesen Pflanzen. Leer lassen, um den Gesamt-Pollenindex zu verwenden.",
+        "data": {
+          "allergens": "Allergene",
+          "alert_threshold": "Alarmschwelle"
+        },
+        "data_description": {
+          "alert_threshold": "0 keine · 1 sehr gering · 2 gering · 3 mittel · 4 hoch · 5 sehr hoch"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung fehlgeschlagen",
+      "invalid_auth": "Der API-Schlüssel wurde abgelehnt",
+      "not_covered": "Dieser Anbieter hat keine Daten für diesen Ort",
+      "place_not_found": "Kein Ort mit diesem Namen gefunden"
+    },
+    "abort": {
+      "already_configured": "Dieser Standort ist bereits eingerichtet"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Datenquellen",
+        "description": "Für diesen Ort erkannt: {coverage}\n\nJede zusätzliche Quelle macht die kombinierte Schätzung robuster. Ein Saisonmodell und Wetterdaten von Open-Meteo werden immer genutzt.",
+        "data": {
+          "free_sources": "Kostenlose Quellen",
+          "dwd_region": "DWD-Vorhersageregion",
+          "zip": "US-Postleitzahl (pollen.com)",
+          "google_api_key": "Google-Pollen-API-Schlüssel",
+          "tomorrow_io_api_key": "Tomorrow.io-API-Schlüssel",
+          "ambee_api_key": "Ambee-API-Schlüssel"
+        },
+        "data_description": {
+          "free_sources": "Open-Meteo deckt Europa ab (CAMS-Modell), der DWD Deutschland, pollen.com die USA.",
+          "dwd_region": "Aus den Koordinaten vorausgewählt; ändern, falls dein Ort an einer Regionsgrenze liegt.",
+          "google_api_key": "Optional. Beste weltweite Abdeckung (≈65 Länder), 5-Tage-Vorhersage mit Pflanzendetails.",
+          "tomorrow_io_api_key": "Optional. Baum-, Gräser- und Kräuterindex.",
+          "ambee_api_key": "Optional. Nahezu Echtzeit-Messwerte pro Pflanzenart."
+        }
+      },
+      "allergens": {
+        "title": "Deine Allergien",
+        "description": "Der persönliche Allergierisiko-Sensor und der Alarm beruhen auf diesen Pflanzen. Leer lassen, um den Gesamt-Pollenindex zu verwenden.",
+        "data": {
+          "allergens": "Allergene",
+          "alert_threshold": "Alarmschwelle"
+        },
+        "data_description": {
+          "alert_threshold": "0 keine · 1 sehr gering · 2 gering · 3 mittel · 4 hoch · 5 sehr hoch"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung fehlgeschlagen",
+      "invalid_auth": "Der API-Schlüssel wurde abgelehnt",
+      "not_covered": "Dieser Anbieter hat keine Daten für diesen Ort",
+      "place_not_found": "Kein Ort mit diesem Namen gefunden"
+    }
+  },
+  "selector": {
+    "allergen": {
+      "options": {
+        "alder": "Erle",
+        "ash": "Esche",
+        "birch": "Birke",
+        "cypress": "Zypresse / Wacholder / Zeder",
+        "elm": "Ulme",
+        "hazel": "Hasel",
+        "maple": "Ahorn",
+        "oak": "Eiche",
+        "olive": "Olive",
+        "pine": "Kiefer",
+        "plane": "Platane",
+        "poplar": "Pappel",
+        "grass": "Gräser",
+        "rye": "Roggen",
+        "chenopod": "Gänsefuß / Amarant",
+        "mugwort": "Beifuß",
+        "nettle": "Brennnessel / Glaskraut",
+        "ragweed": "Ambrosia"
+      }
+    },
+    "free_source": {
+      "options": {
+        "open_meteo": "Open-Meteo / CAMS (Europa)",
+        "dwd": "Deutscher Wetterdienst (Deutschland)",
+        "pollen_com": "Pollen.com / IQVIA (USA)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pollen_index": {
+        "name": "Pollenindex"
+      },
+      "pollen_level": {
+        "name": "Pollenbelastung",
+        "state": {
+          "none": "Keine",
+          "very_low": "Sehr gering",
+          "low": "Gering",
+          "moderate": "Mittel",
+          "high": "Hoch",
+          "very_high": "Sehr hoch"
+        }
+      },
+      "pollen_index_now": {
+        "name": "Pollenindex aktuell"
+      },
+      "pollen_index_tomorrow": {
+        "name": "Pollenindex morgen"
+      },
+      "allergy_risk": {
+        "name": "Allergierisiko"
+      },
+      "dominant_allergen": {
+        "name": "Hauptallergen",
+        "state": {
+          "none": "Keines",
+          "alder": "Erle",
+          "ash": "Esche",
+          "birch": "Birke",
+          "cypress": "Zypresse / Wacholder / Zeder",
+          "elm": "Ulme",
+          "hazel": "Hasel",
+          "maple": "Ahorn",
+          "oak": "Eiche",
+          "olive": "Olive",
+          "pine": "Kiefer",
+          "plane": "Platane",
+          "poplar": "Pappel",
+          "grass": "Gräser",
+          "rye": "Roggen",
+          "chenopod": "Gänsefuß / Amarant",
+          "mugwort": "Beifuß",
+          "nettle": "Brennnessel / Glaskraut",
+          "ragweed": "Ambrosia"
+        }
+      },
+      "confidence": {
+        "name": "Vorhersagesicherheit"
+      },
+      "active_sources": {
+        "name": "Aktive Quellen"
+      },
+      "category_tree": {
+        "name": "Baumpollen"
+      },
+      "category_grass": {
+        "name": "Gräserpollen"
+      },
+      "category_weed": {
+        "name": "Kräuterpollen"
+      },
+      "allergen_alder": {
+        "name": "Erle-Pollen"
+      },
+      "allergen_ash": {
+        "name": "Esche-Pollen"
+      },
+      "allergen_birch": {
+        "name": "Birke-Pollen"
+      },
+      "allergen_cypress": {
+        "name": "Zypresse / Wacholder / Zeder-Pollen"
+      },
+      "allergen_elm": {
+        "name": "Ulme-Pollen"
+      },
+      "allergen_hazel": {
+        "name": "Hasel-Pollen"
+      },
+      "allergen_maple": {
+        "name": "Ahorn-Pollen"
+      },
+      "allergen_oak": {
+        "name": "Eiche-Pollen"
+      },
+      "allergen_olive": {
+        "name": "Olive-Pollen"
+      },
+      "allergen_pine": {
+        "name": "Kiefer-Pollen"
+      },
+      "allergen_plane": {
+        "name": "Platane-Pollen"
+      },
+      "allergen_poplar": {
+        "name": "Pappel-Pollen"
+      },
+      "allergen_grass": {
+        "name": "Süßgräser-Pollen"
+      },
+      "allergen_rye": {
+        "name": "Roggen-Pollen"
+      },
+      "allergen_chenopod": {
+        "name": "Gänsefuß / Amarant-Pollen"
+      },
+      "allergen_mugwort": {
+        "name": "Beifuß-Pollen"
+      },
+      "allergen_nettle": {
+        "name": "Brennnessel / Glaskraut-Pollen"
+      },
+      "allergen_ragweed": {
+        "name": "Ambrosia-Pollen"
+      }
+    },
+    "binary_sensor": {
+      "pollen_alert": {
+        "name": "Pollenalarm"
+      }
+    }
+  }
+}

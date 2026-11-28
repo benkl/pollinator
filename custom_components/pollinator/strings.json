@@ -1,0 +1,259 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Location",
+        "description": "Pick the location to monitor on the map, or search for a town or postcode.",
+        "data": {
+          "name": "Name",
+          "location": "Location",
+          "search": "Search for a place (optional)"
+        },
+        "data_description": {
+          "search": "If filled in, the search result replaces the map position."
+        }
+      },
+      "place": {
+        "title": "Choose a place",
+        "data": {
+          "place": "Place"
+        }
+      },
+      "sources": {
+        "title": "Data sources",
+        "description": "Detected for this location: {coverage}\n\nEvery source you add makes the fused estimate more robust. A seasonal model and Open-Meteo weather are always used.",
+        "data": {
+          "free_sources": "Free sources",
+          "dwd_region": "DWD forecast region",
+          "zip": "US ZIP code (pollen.com)",
+          "google_api_key": "Google Pollen API key",
+          "tomorrow_io_api_key": "Tomorrow.io API key",
+          "ambee_api_key": "Ambee API key"
+        },
+        "data_description": {
+          "free_sources": "Open-Meteo covers Europe (CAMS model), DWD covers Germany, pollen.com covers the US.",
+          "dwd_region": "Pre-selected from your coordinates; change it if your town lies on a region border.",
+          "google_api_key": "Optional. Best global coverage (≈65 countries), 5-day forecast with plant detail.",
+          "tomorrow_io_api_key": "Optional. Tree, grass and weed indices.",
+          "ambee_api_key": "Optional. Near real-time counts per species."
+        }
+      },
+      "allergens": {
+        "title": "Your allergies",
+        "description": "Your personal allergy-risk sensor and alert are based on these plants. Leave empty to use the overall pollen index.",
+        "data": {
+          "allergens": "Allergens",
+          "alert_threshold": "Alert threshold"
+        },
+        "data_description": {
+          "alert_threshold": "0 none · 1 very low · 2 low · 3 moderate · 4 high · 5 very high"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "The API key was rejected",
+      "not_covered": "This provider has no data for this location",
+      "place_not_found": "No place found with that name"
+    },
+    "abort": {
+      "already_configured": "This location is already configured"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Data sources",
+        "description": "Detected for this location: {coverage}\n\nEvery source you add makes the fused estimate more robust. A seasonal model and Open-Meteo weather are always used.",
+        "data": {
+          "free_sources": "Free sources",
+          "dwd_region": "DWD forecast region",
+          "zip": "US ZIP code (pollen.com)",
+          "google_api_key": "Google Pollen API key",
+          "tomorrow_io_api_key": "Tomorrow.io API key",
+          "ambee_api_key": "Ambee API key"
+        },
+        "data_description": {
+          "free_sources": "Open-Meteo covers Europe (CAMS model), DWD covers Germany, pollen.com covers the US.",
+          "dwd_region": "Pre-selected from your coordinates; change it if your town lies on a region border.",
+          "google_api_key": "Optional. Best global coverage (≈65 countries), 5-day forecast with plant detail.",
+          "tomorrow_io_api_key": "Optional. Tree, grass and weed indices.",
+          "ambee_api_key": "Optional. Near real-time counts per species."
+        }
+      },
+      "allergens": {
+        "title": "Your allergies",
+        "description": "Your personal allergy-risk sensor and alert are based on these plants. Leave empty to use the overall pollen index.",
+        "data": {
+          "allergens": "Allergens",
+          "alert_threshold": "Alert threshold"
+        },
+        "data_description": {
+          "alert_threshold": "0 none · 1 very low · 2 low · 3 moderate · 4 high · 5 very high"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "The API key was rejected",
+      "not_covered": "This provider has no data for this location",
+      "place_not_found": "No place found with that name"
+    }
+  },
+  "selector": {
+    "allergen": {
+      "options": {
+        "alder": "Alder",
+        "ash": "Ash",
+        "birch": "Birch",
+        "cypress": "Cypress / juniper / cedar",
+        "elm": "Elm",
+        "hazel": "Hazel",
+        "maple": "Maple",
+        "oak": "Oak",
+        "olive": "Olive",
+        "pine": "Pine",
+        "plane": "Plane / sycamore",
+        "poplar": "Poplar / cottonwood",
+        "grass": "Grasses",
+        "rye": "Rye",
+        "chenopod": "Goosefoot / amaranth",
+        "mugwort": "Mugwort",
+        "nettle": "Nettle / pellitory",
+        "ragweed": "Ragweed"
+      }
+    },
+    "free_source": {
+      "options": {
+        "open_meteo": "Open-Meteo / CAMS (Europe)",
+        "dwd": "Deutscher Wetterdienst (Germany)",
+        "pollen_com": "Pollen.com / IQVIA (USA)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pollen_index": {
+        "name": "Pollen index"
+      },
+      "pollen_level": {
+        "name": "Pollen level",
+        "state": {
+          "none": "None",
+          "very_low": "Very low",
+          "low": "Low",
+          "moderate": "Moderate",
+          "high": "High",
+          "very_high": "Very high"
+        }
+      },
+      "pollen_index_now": {
+        "name": "Pollen index now"
+      },
+      "pollen_index_tomorrow": {
+        "name": "Pollen index tomorrow"
+      },
+      "allergy_risk": {
+        "name": "Allergy risk"
+      },
+      "dominant_allergen": {
+        "name": "Dominant allergen",
+        "state": {
+          "none": "None",
+          "alder": "Alder",
+          "ash": "Ash",
+          "birch": "Birch",
+          "cypress": "Cypress / juniper / cedar",
+          "elm": "Elm",
+          "hazel": "Hazel",
+          "maple": "Maple",
+          "oak": "Oak",
+          "olive": "Olive",
+          "pine": "Pine",
+          "plane": "Plane / sycamore",
+          "poplar": "Poplar / cottonwood",
+          "grass": "Grasses",
+          "rye": "Rye",
+          "chenopod": "Goosefoot / amaranth",
+          "mugwort": "Mugwort",
+          "nettle": "Nettle / pellitory",
+          "ragweed": "Ragweed"
+        }
+      },
+      "confidence": {
+        "name": "Forecast confidence"
+      },
+      "active_sources": {
+        "name": "Active sources"
+      },
+      "category_tree": {
+        "name": "Tree pollen"
+      },
+      "category_grass": {
+        "name": "Grass pollen"
+      },
+      "category_weed": {
+        "name": "Weed pollen"
+      },
+      "allergen_alder": {
+        "name": "Alder pollen"
+      },
+      "allergen_ash": {
+        "name": "Ash pollen"
+      },
+      "allergen_birch": {
+        "name": "Birch pollen"
+      },
+      "allergen_cypress": {
+        "name": "Cypress / juniper / cedar pollen"
+      },
+      "allergen_elm": {
+        "name": "Elm pollen"
+      },
+      "allergen_hazel": {
+        "name": "Hazel pollen"
+      },
+      "allergen_maple": {
+        "name": "Maple pollen"
+      },
+      "allergen_oak": {
+        "name": "Oak pollen"
+      },
+      "allergen_olive": {
+        "name": "Olive pollen"
+      },
+      "allergen_pine": {
+        "name": "Pine pollen"
+      },
+      "allergen_plane": {
+        "name": "Plane / sycamore pollen"
+      },
+      "allergen_poplar": {
+        "name": "Poplar / cottonwood pollen"
+      },
+      "allergen_grass": {
+        "name": "Grasses (Poaceae) pollen"
+      },
+      "allergen_rye": {
+        "name": "Rye pollen"
+      },
+      "allergen_chenopod": {
+        "name": "Goosefoot / amaranth pollen"
+      },
+      "allergen_mugwort": {
+        "name": "Mugwort pollen"
+      },
+      "allergen_nettle": {
+        "name": "Nettle / pellitory pollen"
+      },
+      "allergen_ragweed": {
+        "name": "Ragweed pollen"
+      }
+    },
+    "binary_sensor": {
+      "pollen_alert": {
+        "name": "Pollen alert"
+      }
+    }
+  }
+}

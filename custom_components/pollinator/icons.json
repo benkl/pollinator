@@ -1,0 +1,105 @@
+{
+  "entity": {
+    "sensor": {
+      "pollen_index": {
+        "default": "mdi:flower-pollen"
+      },
+      "pollen_level": {
+        "default": "mdi:flower-pollen",
+        "state": {
+          "none": "mdi:flower-pollen-outline",
+          "very_low": "mdi:flower-pollen-outline"
+        }
+      },
+      "pollen_index_now": {
+        "default": "mdi:flower-pollen"
+      },
+      "pollen_index_tomorrow": {
+        "default": "mdi:calendar-arrow-right"
+      },
+      "allergy_risk": {
+        "default": "mdi:account-alert"
+      },
+      "dominant_allergen": {
+        "default": "mdi:sprout"
+      },
+      "confidence": {
+        "default": "mdi:bullseye-arrow"
+      },
+      "active_sources": {
+        "default": "mdi:database-sync"
+      },
+      "category_tree": {
+        "default": "mdi:tree"
+      },
+      "category_grass": {
+        "default": "mdi:grass"
+      },
+      "category_weed": {
+        "default": "mdi:sprout"
+      },
+      "allergen_alder": {
+        "default": "mdi:tree"
+      },
+      "allergen_ash": {
+        "default": "mdi:tree"
+      },
+      "allergen_birch": {
+        "default": "mdi:tree"
+      },
+      "allergen_cypress": {
+        "default": "mdi:tree"
+      },
+      "allergen_elm": {
+        "default": "mdi:tree"
+      },
+      "allergen_hazel": {
+        "default": "mdi:tree"
+      },
+      "allergen_maple": {
+        "default": "mdi:tree"
+      },
+      "allergen_oak": {
+        "default": "mdi:tree"
+      },
+      "allergen_olive": {
+        "default": "mdi:tree"
+      },
+      "allergen_pine": {
+        "default": "mdi:tree"
+      },
+      "allergen_plane": {
+        "default": "mdi:tree"
+      },
+      "allergen_poplar": {
+        "default": "mdi:tree"
+      },
+      "allergen_grass": {
+        "default": "mdi:grass"
+      },
+      "allergen_rye": {
+        "default": "mdi:grass"
+      },
+      "allergen_chenopod": {
+        "default": "mdi:sprout"
+      },
+      "allergen_mugwort": {
+        "default": "mdi:sprout"
+      },
+      "allergen_nettle": {
+        "default": "mdi:sprout"
+      },
+      "allergen_ragweed": {
+        "default": "mdi:sprout"
+      }
+    },
+    "binary_sensor": {
+      "pollen_alert": {
+        "default": "mdi:alert-circle-outline",
+        "state": {
+          "on": "mdi:alert-circle"
+        }
+      }
+    }
+  }
+}

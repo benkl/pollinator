@@ -1,0 +1,39 @@
+{
+  "regionCode": "DE",
+  "dailyInfo": [
+    {
+      "date": {"year": 2026, "month": 4, "day": 20},
+      "pollenTypeInfo": [
+        {"code": "GRASS", "displayName": "Grass", "inSeason": true,
+         "indexInfo": {"code": "UPI", "displayName": "Universal Pollen Index", "value": 1, "category": "Very Low"}},
+        {"code": "TREE", "displayName": "Tree", "inSeason": true,
+         "indexInfo": {"code": "UPI", "displayName": "Universal Pollen Index", "value": 4, "category": "High"}},
+        {"code": "WEED", "displayName": "Weed", "inSeason": false}
+      ],
+      "plantInfo": [
+        {"code": "BIRCH", "displayName": "Birch", "inSeason": true,
+         "indexInfo": {"code": "UPI", "value": 4, "category": "High"}},
+        {"code": "ASH", "displayName": "Ash", "inSeason": true,
+         "indexInfo": {"code": "UPI", "value": 2, "category": "Low"}},
+        {"code": "JUNIPER", "displayName": "Juniper", "inSeason": true,
+         "indexInfo": {"code": "UPI", "value": 1, "category": "Very Low"}},
+        {"code": "CYPRESS_PINE", "displayName": "Cypress pine", "inSeason": true,
+         "indexInfo": {"code": "UPI", "value": 2, "category": "Low"}},
+        {"code": "RAGWEED", "displayName": "Ragweed", "inSeason": false},
+        {"code": "GRAMINALES", "displayName": "Grasses", "inSeason": true,
+         "indexInfo": {"code": "UPI", "value": 1, "category": "Very Low"}}
+      ]
+    },
+    {
+      "date": {"year": 2026, "month": 4, "day": 21},
+      "pollenTypeInfo": [
+        {"code": "TREE", "displayName": "Tree", "inSeason": true,
+         "indexInfo": {"code": "UPI", "value": 3, "category": "Moderate"}}
+      ],
+      "plantInfo": [
+        {"code": "BIRCH", "displayName": "Birch", "inSeason": true,
+         "indexInfo": {"code": "UPI", "value": 3, "category": "Moderate"}}
+      ]
+    }
+  ]
+}

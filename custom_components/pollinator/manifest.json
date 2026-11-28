@@ -1,0 +1,12 @@
+{
+  "domain": "pollinator",
+  "name": "Pollinator",
+  "codeowners": ["@benkl"],
+  "config_flow": true,
+  "documentation": "https://github.com/benkl/pollinator",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/benkl/pollinator/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

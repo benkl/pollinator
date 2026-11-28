@@ -1,0 +1,18 @@
+{
+  "message": "success",
+  "lat": 47.9959,
+  "lng": 7.8522,
+  "data": [
+    {
+      "Count": {"grass_pollen": 3, "tree_pollen": 140, "weed_pollen": 0},
+      "Risk": {"grass_pollen": "Low", "tree_pollen": "High", "weed_pollen": "Low"},
+      "Species": {
+        "Grass": {"Grass / Poaceae": 3},
+        "Others": 2,
+        "Tree": {"Alder": 0, "Birch": 120, "Cypress": 5, "Elm": 0, "Hazel": 0, "Oak": 12, "Pine": 3, "Plane": 0, "Poplar / Cottonwood": 0},
+        "Weed": {"Chenopod": 0, "Mugwort": 0, "Nettle": 0, "Ragweed": 0}
+      },
+      "updatedAt": "2026-04-20T09:00:00.000Z"
+    }
+  ]
+}

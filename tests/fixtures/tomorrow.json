@@ -1,0 +1,16 @@
+{
+  "data": {
+    "timelines": [
+      {
+        "timestep": "1d",
+        "startTime": "2026-04-20T06:00:00+02:00",
+        "endTime": "2026-04-23T06:00:00+02:00",
+        "intervals": [
+          {"startTime": "2026-04-20T06:00:00+02:00", "values": {"treeIndex": 4, "grassIndex": 1, "weedIndex": 0}},
+          {"startTime": "2026-04-21T06:00:00+02:00", "values": {"treeIndex": 3, "grassIndex": 1, "weedIndex": 0}},
+          {"startTime": "2026-04-22T06:00:00+02:00", "values": {"treeIndex": null, "grassIndex": 1, "weedIndex": 0}}
+        ]
+      }
+    ]
+  }
+}
