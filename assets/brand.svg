@@ -1,19 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="56" fill="#c026d3"/>
+  <g transform="translate(128 128) scale(1.06) translate(-128 -128)">
   <g transform="translate(128 128)" fill="#fdf4ff">
-    <ellipse rx="26" ry="50" transform="rotate(0) translate(0 -46)"/>
-    <ellipse rx="26" ry="50" transform="rotate(72) translate(0 -46)"/>
-    <ellipse rx="26" ry="50" transform="rotate(144) translate(0 -46)"/>
-    <ellipse rx="26" ry="50" transform="rotate(216) translate(0 -46)"/>
-    <ellipse rx="26" ry="50" transform="rotate(288) translate(0 -46)"/>
+    <path transform="rotate(-8)" d="M0 -6C-30 -26 -46 -74 -20 -94C-10 -101 10 -101 20 -94C46 -74 30 -26 0 -6Z"/>
+    <path transform="rotate(64)" d="M0 -6C-30 -26 -46 -74 -20 -94C-10 -101 10 -101 20 -94C46 -74 30 -26 0 -6Z"/>
+    <path transform="rotate(136)" d="M0 -6C-30 -26 -46 -74 -20 -94C-10 -101 10 -101 20 -94C46 -74 30 -26 0 -6Z"/>
+    <path transform="rotate(208)" d="M0 -6C-30 -26 -46 -74 -20 -94C-10 -101 10 -101 20 -94C46 -74 30 -26 0 -6Z"/>
+    <path transform="rotate(280)" d="M0 -6C-30 -26 -46 -74 -20 -94C-10 -101 10 -101 20 -94C46 -74 30 -26 0 -6Z"/>
   </g>
+  <circle cx="128" cy="128" r="44" fill="#f5d0fe"/>
   <circle cx="128" cy="128" r="30" fill="#facc15"/>
-  <g fill="#a16207">
-    <circle cx="118" cy="120" r="4.5"/><circle cx="136" cy="118" r="4.5"/>
-    <circle cx="128" cy="134" r="4.5"/><circle cx="142" cy="136" r="4"/>
-    <circle cx="114" cy="138" r="4"/>
-  </g>
-  <g fill="#facc15">
-    <circle cx="200" cy="58" r="9"/><circle cx="218" cy="88" r="6"/><circle cx="190" cy="36" r="5"/>
-  </g>
+  <g fill="#a16207"><circle cx="128.0" cy="128.0" r="5"/><circle cx="128.0" cy="114.0" r="4.2"/><circle cx="140.1" cy="121.0" r="4.2"/><circle cx="140.1" cy="135.0" r="4.2"/><circle cx="128.0" cy="142.0" r="4.2"/><circle cx="115.9" cy="135.0" r="4.2"/><circle cx="115.9" cy="121.0" r="4.2"/></g>
+</g>
 </svg>
